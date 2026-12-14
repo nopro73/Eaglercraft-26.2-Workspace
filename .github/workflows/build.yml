@@ -12,11 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: sed -i 's/: "FULL";/: "SIMPLE";/' wasm-toolchain/link-web-target-standalone.js
       - run: npm install && npm run build:single
       - uses: actions/upload-artifact@v4
         with:
           name: modded-eaglercraft-26-2
-          path: |
-            **/*.html
-            !**/node_modules/**
-            !**/source/**
+          path: "**/*.html"
