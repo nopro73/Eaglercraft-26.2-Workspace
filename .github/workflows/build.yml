@@ -1,0 +1,22 @@
+name: Build Modded Eaglercraft 26.2
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install && npm run build:single
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modded-eaglercraft-26-2
+          path: |
+            **/*.html
+            !**/node_modules/**
+            !**/source/**
