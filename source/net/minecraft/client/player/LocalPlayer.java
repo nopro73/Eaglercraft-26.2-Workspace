@@ -799,7 +799,7 @@ public class LocalPlayer extends AbstractClientPlayer {
          this.sprintTriggerTime = 0;
       }
 
-      if (this.canStartSprinting()) {
+      if (net.minecraft.client.custom.ModState.toggleSprint || this.canStartSprinting()) {
          if (!hasForwardImpulse) {
             if (this.sprintTriggerTime > 0) {
                this.setSprinting(true);

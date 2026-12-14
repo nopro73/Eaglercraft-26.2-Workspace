@@ -183,7 +183,7 @@ public class AvatarRenderer<AvatarlikeEntity extends Avatar & ClientAvatarEntity
       this.extractCapeState(entity, state, partialTicks);
       state.parrotOnLeftShoulder = entity.getParrotVariantOnShoulder(true);
       state.parrotOnRightShoulder = entity.getParrotVariantOnShoulder(false);
-      state.id = entity.getId();
+      state.id = entity.getId(); if(state.nameTag!=null && entity!=net.minecraft.client.Minecraft.getInstance().player){ float hp=entity.getHealth(),mx=entity.getMaxHealth(); int col=hp>mx*0.5F?0x55FF55:(hp>mx*0.25F?0xFFFF55:0xFF5555); state.nameTag=state.nameTag.copy().append(net.minecraft.network.chat.Component.literal(String.format(" [%.1f/%.0f\u2665]",hp,mx)).withStyle(s->s.withColor(col))); }
       state.showExtraEars = entity.showExtraEars();
       state.heldOnHead.clear();
       if (state.isUsingItem) {

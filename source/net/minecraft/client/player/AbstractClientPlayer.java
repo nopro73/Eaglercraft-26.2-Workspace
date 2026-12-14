@@ -89,29 +89,7 @@ public abstract class AbstractClientPlayer extends Player implements ClientAvata
       this.avatarState().updateBob(tBob);
    }
 
-   public float getFieldOfViewModifier(final boolean firstPerson, final float effectScale) {
-      float modifier = 1.0F;
-      if (this.getAbilities().flying) {
-         modifier *= 1.1F;
-      }
-
-      float walkingSpeed = this.getAbilities().getWalkingSpeed();
-      if (walkingSpeed != 0.0F) {
-         float speedFactor = (float)this.getAttributeValue(Attributes.MOVEMENT_SPEED) / walkingSpeed;
-         modifier *= (speedFactor + 1.0F) / 2.0F;
-      }
-
-      if (this.isUsingItem()) {
-         if (this.getUseItem().is(Items.BOW)) {
-            float scale = Math.min(this.getTicksUsingItem() / 20.0F, 1.0F);
-            modifier *= 1.0F - Mth.square(scale) * 0.15F;
-         } else if (firstPerson && this.isScoping()) {
-            return 0.1F;
-         }
-      }
-
-      return Mth.lerp(effectScale, 1.0F, modifier);
-   }
+   public float getFieldOfViewModifier(final boolean firstPerson, final float effectScale) { return 1.0F; }
 
    @Override
    public boolean showExtraEars() {

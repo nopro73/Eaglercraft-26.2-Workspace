@@ -165,7 +165,7 @@ public class ScreenEffectRenderer {
       });
    }
 
-   private static void submitFire(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final TextureAtlasSprite sprite) {
+   private static void submitFire(final PoseStack poseStack, final SubmitNodeCollector submitNodeCollector, final TextureAtlasSprite sprite) { poseStack.pushPose(); poseStack.translate(0.0F, -0.35F, 0.0F);
       submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.fireScreenEffect(sprite.atlasLocation()), (basePose, builder) -> {
          Matrix4f pose = new Matrix4f();
          pose.set(basePose.pose());
@@ -176,7 +176,7 @@ public class ScreenEffectRenderer {
          pose.translate(-0.24F, -0.3F, 0.0F);
          pose.rotateY((float) (Math.PI / 18));
          buildFireQuad(sprite, builder, pose);
-      });
+      } poseStack.popPose(););
    }
 
    private static void buildFireQuad(final TextureAtlasSprite sprite, final VertexConsumer builder, final Matrix4f pose) {

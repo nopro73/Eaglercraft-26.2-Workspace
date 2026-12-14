@@ -1744,7 +1744,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       return this.musicManager;
    }
 
-   public void tick() {
+   public void tick() { net.minecraft.client.custom.ModState.updateMapCache(this);
       this.clientTickCount++;
       if (this.level != null && !this.pause) {
          this.level.tickRateManager().tick();
@@ -1851,7 +1851,7 @@ public class Minecraft extends ReentrantBlockableEventLoop<Runnable> implements 
       return !this.isLocalServer || this.singleplayerServer != null && this.singleplayerServer.isPublished();
    }
 
-   private void handleKeybinds() {
+   private boolean pG,pN,pM; private void handleKeybinds() { long w=this.window.handle(); boolean g=com.mojang.blaze3d.platform.InputConstants.isKeyDown(w,71),n=com.mojang.blaze3d.platform.InputConstants.isKeyDown(w,78),m=com.mojang.blaze3d.platform.InputConstants.isKeyDown(w,77); if(g&&!pG){net.minecraft.client.custom.ModState.frontSnap=!net.minecraft.client.custom.ModState.frontSnap;this.options.setCameraType(net.minecraft.client.custom.ModState.frontSnap?CameraType.THIRD_PERSON_FRONT:CameraType.FIRST_PERSON);} if(n&&!pN)net.minecraft.client.custom.ModState.minimapEnabled=!net.minecraft.client.custom.ModState.minimapEnabled; if(m&&!pM)net.minecraft.client.custom.ModState.bigMapEnabled=!net.minecraft.client.custom.ModState.bigMapEnabled; pG=g;pN=n;pM=m;
       while (this.options.keyTogglePerspective.consumeClick()) {
          CameraType previous = this.options.getCameraType();
          this.options.setCameraType(this.options.getCameraType().cycle());

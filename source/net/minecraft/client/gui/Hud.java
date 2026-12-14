@@ -223,7 +223,7 @@ public class Hud {
             this.extractCrosshair(graphics, deltaTracker);
             graphics.nextStratum();
             this.extractHotbarAndDecorations(graphics, deltaTracker);
-            this.extractEffects(graphics, deltaTracker);
+            this.extractEffects(graphics, deltaTracker); this.extractCustomHud(graphics);
             this.extractBossOverlay(graphics, deltaTracker);
          }
 
@@ -1473,4 +1473,17 @@ public class Hud {
          return type;
       }
    }
+private void extractCustomHud(final GuiGraphicsExtractor g){
+if(this.minecraft.player==null||this.minecraft.options.hideGui)return;
+var f=this.getFont(); int sw=g.guiWidth(),sh=g.guiHeight();
+if(net.minecraft.client.custom.ModState.toggleSprint){String s=this.minecraft.player.isSprinting()?"[Sprint: ON]":"[Sprint: Ready]";g.fill(4,sh-16,8+f.width(s),sh-4,0x80000000);g.text(f,s,6,sh-14,0xFF55FF55,true);}
+net.minecraft.world.entity.EquipmentSlot[] sl={net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,net.minecraft.world.entity.EquipmentSlot.LEGS,net.minecraft.world.entity.EquipmentSlot.FEET};
+int ax=sw/2+96,ay=sh-20;
+for(int i=3;i>=0;i--){var st=this.minecraft.player.getItemBySlot(sl[i]);if(!st.isEmpty()){g.item(st,ax,ay);if(st.isDamageableItem()){int r=st.getMaxDamage()-st.getDamageValue();g.text(f,String.valueOf(r),ax+18,ay+4,r>st.getMaxDamage()*0.3?0xFFFFFFFF:0xFFFF5555,true);}ay-=18;}}
+int py=10;
+for(var e:this.minecraft.player.getActiveEffects()){int s=e.getDuration()/20;String t=e.getEffect().value().getDisplayName().getString()+" "+(e.isInfiniteDuration()?"**:**":String.format("%d:%02d",s/60,s%60));g.fill(4,py-2,8+f.width(t),py+10,0x80000000);g.text(f,t,6,py,0xFF55FFFF,true);py+=14;}
+int sz=net.minecraft.client.custom.ModState.MAP_SIZE,rd=net.minecraft.client.custom.ModState.MAP_RAD;
+if(net.minecraft.client.custom.ModState.minimapEnabled&&!net.minecraft.client.custom.ModState.bigMapEnabled){int mx=sw-sz-8,my=8;g.fill(mx-2,my-2,mx+sz+2,my+sz+2,0xCC000000);for(int z=0;z<sz;z++)for(int x=0;x<sz;x++)g.fill(mx+x,my+z,mx+x+1,my+z+1,net.minecraft.client.custom.ModState.mapColors[z*sz+x]);g.fill(mx+rd-1,my+rd-1,mx+rd+2,my+rd+2,0xFFFF0000);}
+else if(net.minecraft.client.custom.ModState.bigMapEnabled){int tot=sz*2,mx=(sw-tot)/2,my=(sh-tot)/2;g.fill(mx-4,my-4,mx+tot+4,my+tot+4,0xE0000000);for(int z=0;z<sz;z++)for(int x=0;x<sz;x++)g.fill(mx+x*2,my+z*2,mx+x*2+2,my+z*2+2,net.minecraft.client.custom.ModState.mapColors[z*sz+x]);g.fill(mx+rd*2-2,my+rd*2-2,mx+rd*2+3,my+rd*2+3,0xFFFF0000);}
+}
 }
